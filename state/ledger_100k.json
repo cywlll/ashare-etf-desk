@@ -1,0 +1,44 @@
+{
+  "name": "10万标准模拟盘",
+  "initial_capital": 100000.0,
+  "created_at": "2026-12-11",
+  "last_run_date": "2026-12-11",
+  "last_rebalance_date": "2026-12-11",
+  "cash": 0.0,
+  "hfq_units": {
+    "510300": 0.0,
+    "159915": 0.0,
+    "510880": 0.0,
+    "518880": 0.0,
+    "511010": 678.4642745625109
+  },
+  "hold_start_dates": {
+    "510300": null,
+    "159915": null,
+    "510880": null,
+    "518880": null,
+    "511010": "2026-12-11"
+  },
+  "last_equity": 99950.0,
+  "peak_equity": 100000.0,
+  "drawdown_pct": -0.0005,
+  "daily_return_pct": 0.0,
+  "total_fees_rmb": 50.0,
+  "trade_history": [
+    {
+      "date": "2026-12-11",
+      "ticker": "511010",
+      "side": "BUY",
+      "raw_price": 141.927,
+      "amount_rmb": 100000.0,
+      "fee_rmb": 50.0,
+      "hold_days": 0
+    }
+  ],
+  "equity_history": [
+    {
+      "date": "2026-12-11",
+      "equity": 99950.0
+    }
+  ]
+}
