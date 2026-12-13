@@ -1,0 +1,16 @@
+{
+  "strategy": "trend_monthly_safe",
+  "label": "月度多资产趋势避险 (60日均线+波动上限+每月首个交易日调仓)",
+  "params": {
+    "ma_window": 60,
+    "vol_window": 20,
+    "max_ann_vol": 0.35
+  },
+  "trade_mode": "c_class",
+  "max_daily_loss_pct": 0.02,
+  "max_drawdown_halt_pct": 0.15,
+  "min_hold_calendar_days": 7,
+  "verified_by": "backtests/verify.py",
+  "approved_at": "2026-12-13",
+  "promotion_rung": "RUNG_3_PAPER_30_DAYS"
+}

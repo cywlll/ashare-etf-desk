@@ -1,0 +1,57 @@
+{
+  "description": "A股核心高流动性大类资产ETF池（兼顾场内ETF与支付宝/天天基金C类联接基金）",
+  "benchmark": "510300",
+  "defensive_ticker": "511010",
+  "assets": [
+    {
+      "code": "510300",
+      "exchange": "sh",
+      "name": "沪深300ETF",
+      "category": "大盘蓝筹",
+      "role": "risk",
+      "c_class_code": "006131",
+      "c_class_name": "华泰柏瑞沪深300ETF联接C",
+      "c_class_min_hold_days": 7
+    },
+    {
+      "code": "159915",
+      "exchange": "sz",
+      "name": "创业板ETF",
+      "category": "成长风格",
+      "role": "risk",
+      "c_class_code": "004744",
+      "c_class_name": "易方达创业板ETF联接C",
+      "c_class_min_hold_days": 7
+    },
+    {
+      "code": "510880",
+      "exchange": "sh",
+      "name": "红利ETF",
+      "category": "高股息防御",
+      "role": "risk",
+      "c_class_code": "012762",
+      "c_class_name": "华泰柏瑞上证红利ETF联接C",
+      "c_class_min_hold_days": 7
+    },
+    {
+      "code": "518880",
+      "exchange": "sh",
+      "name": "黄金ETF",
+      "category": "大宗避险",
+      "role": "risk",
+      "c_class_code": "000217",
+      "c_class_name": "华安黄金ETF联接C",
+      "c_class_min_hold_days": 7
+    },
+    {
+      "code": "511010",
+      "exchange": "sh",
+      "name": "国债ETF",
+      "category": "利率债避险",
+      "role": "defensive",
+      "c_class_code": "020036",
+      "c_class_name": "国泰上证5年期国债ETF联接C（也可直接用余额宝/短债C替代）",
+      "c_class_min_hold_days": 7
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+name: A股 ETF 每日自动信号与微信推送
+
+on:
+  schedule:
+    # 周一至周五 北京时间 14:35 (UTC 06:35)：拉取盘中实时价，计算信号并微信推送（赶在 15:00 支付宝申赎截止前）
+    - cron: "35 6 * * 1-5"
+    # 周一至周五 北京时间 16:30 (UTC 08:30)：盘后用完整收盘价静默更新模拟盘账本（仅异常/调仓时提醒）
+    - cron: "30 8 * * 1-5"
+  # 支持在 GitHub 页面随时手动点按钮测试
+  workflow_dispatch:
+    inputs:
+      run_mode:
+        description: "运行模式（intraday=14:35实时提醒 / post_close=盘后静默结算）"
+        required: true
+        default: "intraday"
+        type: choice
+        options:
+          - intraday
+          - post_close
+      dry_run:
+        description: "是否仅试运行（不改动模拟盘账本）"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  daily-signal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 拉取仓库代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+
+      - name: 运行纯代码信号、风控闸与微信推送
+        env:
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          TRADE_MODE: ${{ vars.TRADE_MODE || 'c_class' }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            MODE="${{ inputs.run_mode }}"
+            DRY="${{ inputs.dry_run }}"
+          elif [ "${{ github.event.schedule }}" = "30 8 * * 1-5" ]; then
+            MODE="post_close"
+            DRY="false"
+          else
+            MODE="intraday"
+            DRY="false"
+          fi
+
+          EXTRA_ARGS=""
+          if [ "$MODE" = "intraday" ]; then
+            EXTRA_ARGS="--include-intraday"
+          else
+            EXTRA_ARGS="--notify-only-on-change"
+          fi
+
+          if [ "$DRY" = "true" ]; then
+            EXTRA_ARGS="$EXTRA_ARGS --dry-run"
+          fi
+
+          python -m live.run --fetch --mode "$MODE" $EXTRA_ARGS
+
+      - name: 自动保存最新模拟盘账本回仓库
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "ashare-etf-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state/ledger_100k.json state/ledger_300.json data/data_report.json || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update daily paper ledgers ($(date -u +'%Y-%m-%d'))"
+            git push
+          else
+            echo "No ledger state changes to commit."
+          fi
