@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-13T09:18:34",
+  "generated_at": "2026-12-15T02:28:34",
   "common_start_date": "2025-11-10",
-  "latest_date": "2026-12-11",
-  "union_trading_days_in_common_window": 266,
+  "latest_date": "2026-12-15",
+  "union_trading_days_in_common_window": 268,
   "tickers": {
     "510300": {
       "name": "沪深300ETF",
@@ -11,15 +11,15 @@
       "source": "tencent_kline",
       "intraday_updated": true,
       "start_date": "2025-11-10",
-      "end_date": "2026-12-11",
-      "total_bars": 266,
-      "common_window_bars": 266,
+      "end_date": "2026-12-15",
+      "total_bars": 268,
+      "common_window_bars": 268,
       "missing_dates_count": 0,
       "missing_dates_sample": [],
       "zero_volume_bars": 0,
       "extreme_hfq_move_gt_11_5pct": 0,
-      "last_close_raw": 4.067,
-      "one_lot_cost_rmb": 406.7
+      "last_close_raw": 4.059,
+      "one_lot_cost_rmb": 405.9
     },
     "159915": {
       "name": "创业板ETF",
@@ -28,15 +28,15 @@
       "source": "tencent_kline",
       "intraday_updated": true,
       "start_date": "2025-11-10",
-      "end_date": "2026-12-11",
-      "total_bars": 266,
-      "common_window_bars": 266,
+      "end_date": "2026-12-15",
+      "total_bars": 268,
+      "common_window_bars": 268,
       "missing_dates_count": 0,
       "missing_dates_sample": [],
       "zero_volume_bars": 0,
       "extreme_hfq_move_gt_11_5pct": 0,
-      "last_close_raw": 2.338,
-      "one_lot_cost_rmb": 233.8
+      "last_close_raw": 2.316,
+      "one_lot_cost_rmb": 231.6
     },
     "510880": {
       "name": "红利ETF",
@@ -45,15 +45,15 @@
       "source": "tencent_kline",
       "intraday_updated": true,
       "start_date": "2025-11-10",
-      "end_date": "2026-12-11",
-      "total_bars": 266,
-      "common_window_bars": 266,
+      "end_date": "2026-12-15",
+      "total_bars": 268,
+      "common_window_bars": 268,
       "missing_dates_count": 0,
       "missing_dates_sample": [],
       "zero_volume_bars": 0,
       "extreme_hfq_move_gt_11_5pct": 0,
-      "last_close_raw": 3.412,
-      "one_lot_cost_rmb": 341.2
+      "last_close_raw": 3.452,
+      "one_lot_cost_rmb": 345.2
     },
     "518880": {
       "name": "黄金ETF",
@@ -62,15 +62,15 @@
       "source": "tencent_kline",
       "intraday_updated": true,
       "start_date": "2025-11-10",
-      "end_date": "2026-12-11",
-      "total_bars": 266,
-      "common_window_bars": 266,
+      "end_date": "2026-12-15",
+      "total_bars": 268,
+      "common_window_bars": 268,
       "missing_dates_count": 0,
       "missing_dates_sample": [],
       "zero_volume_bars": 0,
       "extreme_hfq_move_gt_11_5pct": 0,
-      "last_close_raw": 7.473,
-      "one_lot_cost_rmb": 747.3
+      "last_close_raw": 7.531,
+      "one_lot_cost_rmb": 753.1
     },
     "511010": {
       "name": "国债ETF",
@@ -79,15 +79,15 @@
       "source": "tencent_kline",
       "intraday_updated": true,
       "start_date": "2025-11-10",
-      "end_date": "2026-12-11",
-      "total_bars": 266,
-      "common_window_bars": 266,
+      "end_date": "2026-12-15",
+      "total_bars": 268,
+      "common_window_bars": 268,
       "missing_dates_count": 0,
       "missing_dates_sample": [],
       "zero_volume_bars": 0,
       "extreme_hfq_move_gt_11_5pct": 0,
-      "last_close_raw": 141.927,
-      "one_lot_cost_rmb": 14192.7
+      "last_close_raw": 142.101,
+      "one_lot_cost_rmb": 14210.1
     }
   }
 }
