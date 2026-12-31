@@ -19,9 +19,9 @@
     "518880": null,
     "511010": "2026-12-11"
   },
-  "last_equity": 99968.6,
+  "last_equity": 99970.35,
   "peak_equity": 100094.51,
-  "drawdown_pct": -0.001258,
+  "drawdown_pct": -0.00124,
   "daily_return_pct": -0.000397,
   "total_fees_rmb": 50.0,
   "trade_history": [
@@ -102,7 +102,7 @@
     },
     {
       "date": "2026-12-31",
-      "equity": 99968.6
+      "equity": 99970.35
     }
   ]
 }
